@@ -433,3 +433,7 @@ textarea:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+.race.countdown[hidden] {
+  display: none;
+}
