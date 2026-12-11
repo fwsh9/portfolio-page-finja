@@ -44,18 +44,21 @@ main section {
 .welcome {
   background-color: var(--color-primary);
   color: var(--color-white);
+  text-align: center;
 }
 
 /* Nächster offizieller Lauf: Beige */
 .next-race {
   background-color: var(--color-background);
   color: var(--color-text);
+  text-align: center;
 }
 
 /*Letzte Läufe: Salbeigrün */
 .recent-runs {
   background-color: var(--color-primary);
   color: var(--color-white);
+  text-align: center;
 }
 
 /* Gemeinsam Laufen: Beige */
