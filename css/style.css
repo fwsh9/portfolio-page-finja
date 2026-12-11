@@ -492,3 +492,116 @@ textarea:focus-visible {
   color: var(--color-primary);
   font-weight: bold;
 }
+
+
+/* Kommende Wettkämpfe */
+.upcoming-races {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  text-align: center;
+}
+
+/* Vergangene Wettkämpfe */
+.past-races {
+  background-color: var(--color-background);
+  color:var(--color-primary);
+  text-align: center;
+}
+
+/* Abschnittsüberschriften */
+.upcoming-races h2,
+.past-races h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 16px;
+}
+
+/* nächstes anstehendes Race */
+#upcoming-races-list {
+  max-width: 800px;
+  margin: 32px auto 0;
+}
+
+/* Raster für vergangene Races */
+#past-races-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 32px auto 0;
+}
+
+/* Allgemeine Wettkampfkarte */
+.race-card {
+  padding: 32px;
+  border-radius: 14px;
+  text-align: center;
+  color: var(--color-primary);
+}
+
+/*Karte für das nächste Race */
+.upcoming-races .race-card {
+  background-color: var(--color-background);
+}
+
+/* Karten für vergangene Races */
+.past-races .race-card {
+  background-color: var(--color-sage-light);
+}
+
+/* Name des Races */
+.race-card h3 {
+  font-size: 1.5rem;
+  margin: 0 0 12px;
+}
+
+/* Datum und Ort */
+.race-date,
+.race-location {
+  margin: 4px 0;
+}
+
+/* Race-Kennzahlen */
+.race-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--color-sage);
+  border-bottom: 1px solid var(--color-sage);
+}
+
+/* Bezeichnung der Kennzahl */
+.race.detail-value {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Link zum nächsten anstehenden Race */
+.upcoming-races .race-card a {
+  display: inline-block;
+  color: var(--color-primary);
+  margin-top: 16px
+}
+
+.upcoming-races .race-card a:hover {
+  text-decoration: none;
+}
+
+
+/* Smartphone: eine Karte pro Reihe */
+@media (max-width: 600px) {
+  #past-races-list {
+    grid-template-columns: 1fr;
+  }
+
+  .race-card {
+    padding: 24px;
+  }
+
+  .race-details {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
