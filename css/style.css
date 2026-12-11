@@ -434,7 +434,7 @@ textarea:focus-visible {
   }
 }
 
-.race.countdown {
+.race-countdown {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
