@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Startseite | Mein Running Tagebuch</title>
+    <title>Races | Mein Lauftagebuch</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
@@ -16,11 +16,47 @@
         <nav aria-label="Hauptnavigation">
           <a href="index.html">Home</a>
           <a href="progress.html">Progress</a>
-          <a href="training.html" aria-current="page">Traning</a>
-          <a href="races.html">Races</a>
+          <a href="training.html">Training</a>
+          <a href="races.html" aria-current="page">Races</a>
         </nav>
       </div>
     </header>
+
+    <!-- Hauptinhalt -->
+     <main class="races-page">
+
+      <!-- Einleitung -->
+       <section class="races-intro">
+        <h1>Meine Races</h1>
+         <p>
+           Jeder Wettkampf ist eine neue Herausforderung.
+           Hier findest du meine kommenden Läufe sowie meine vergangenen Läufe.
+          </p>
+       </section>
+
+       <!-- Kommende Races -->
+        <section class="upcoming-races">
+          <h2>Meine geplanten Races</h2>
+          <p>
+            Auf diese Herausforderungen bereite ich mich aktuell vor.
+            Oder sollte es zumindest...
+          </p>
+
+          <div id="upcoming-races-list">
+            <p>Races werden geladen... </p>
+          </div>
+        </section>
+
+        <!-- Vergangene Races -->
+         <section class="past-races">
+          <h2>Meine vergangenen Races</h2>
+          
+          <div id="past-races-list">
+            <p>Races werden geladen...</p>
+          </div>
+         </section>
+
+     </main>
 
         <!--Footer-->
     <footer class="site-footer">
@@ -34,4 +70,5 @@
     <script src="js/script.js"></script>
 
   </body>
+</html>
     
