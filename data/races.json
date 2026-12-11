@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "HOKA Semi de Paris",
+    "date": "2027-03-07",
+    "location": "Paris, Frankreich",
+    "distance": 21.1,
+    "targetTime": null,
+    "finishTime": null,
+    "url": "https://www.hoka.com/en/ch/semi-de-paris/"
+  },
+  {
+    "id": 2,
+    "name": "Swiss City Halbmarathon Luzern",
+    "date": "2026-10-25",
+    "location": "Luzern, Schweiz",
+    "distance": 21.1,
+    "targetTime": null,
+    "finishTime": "02:20:00",
+    "url": null
+  },
+  {
+    "id": 3,
+    "name": "Wizz Air Rome Half Marathon",
+    "date": "2025-10-19",
+    "location": "Rom, Italien",
+    "distance": 21.1,
+    "targetTime": null,
+    "finishTime": "02:41:00",
+    "url": null
+  },
+  {
+    "id": 4,
+    "name": "Haspa Marathon Hamburg",
+    "date": "2025-04-27",
+    "location": "Hamburg, Deutschland",
+    "distance": 42.24,
+    "targetTime": null,
+    "finishTime": "05:15:00",
+    "url": null
+  },
+  {
+    "id": 5,
+    "name": "Lausanne Halbmarathon",
+    "date": "2024-10-27",
+    "location": "Lausanne, Schweiz",
+    "distance": 21.1,
+    "targetTime": null,
+    "finishTime": "02:15:00",
+    "url": null
+  }
+]
