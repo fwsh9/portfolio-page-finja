@@ -423,7 +423,7 @@ textarea:focus-visible {
 /* Tablet: zwei Karten pro Reihe */
 @media (max-width: 1000px) {
   #all-runs-list {
-    grid-template-columns: repear(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -461,8 +461,20 @@ textarea:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .race.countdown {
+  .race-countdown {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
+}
+
+/* Countdown nach Ablauf ausblenden */
+.race-countdown[hidden] {
+  display: none;
+}
+
+/* Meldung am Wettkampftag */
+#countdown-message {
+  text-align: center;
+  color: var(--color-primary);
+  font-weight: bold;
 }

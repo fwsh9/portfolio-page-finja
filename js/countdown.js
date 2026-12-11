@@ -42,12 +42,12 @@ function updateCountdown() {
     minutes,
   ).padStart(2, "0");
 
-  document.getElementById("countdown-seconde").textContent = String(
+  document.getElementById("countdown-seconds").textContent = String(
     seconds,
   ).padStart(2, "0");
 }
 
-// Countdown jede Stunde aktualisieren
+// Countdown jede Sekunde aktualisieren
 const countdownInterval = setInterval(updateCountdown, 1000);
 
 // Countdown direkt beim Laden der Seite anzeigen
