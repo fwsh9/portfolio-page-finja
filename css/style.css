@@ -434,6 +434,35 @@ textarea:focus-visible {
   }
 }
 
-.race.countdown[hidden] {
-  display: none;
+.race.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 800px;
+  margin: 32px auto;
+}
+
+.countdown-card {
+  background-color:var(--color-primary);
+  color: var(--color-white);
+  padding: 24px 16px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.countdown-card span {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-card p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .race.countdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
 }
