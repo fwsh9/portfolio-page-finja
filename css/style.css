@@ -7,6 +7,17 @@
   --color-white: #ffffff;
 }
 
+.welcome,
+.next-race,
+.recent-runs, {
+  text-align: center;
+}
+
+.welcome p {
+  max-width: 800px;
+  margin: 16px auto 0;
+}
+
 * {
   box-sizing: border-box;
 }
