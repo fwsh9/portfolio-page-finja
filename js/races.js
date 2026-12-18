@@ -9,21 +9,21 @@ async function loadRaces() {
 
     const races = await response.json();
 
-    //Heutiges Datum und Uhrzeit
+    // Heutiges Datum ohne Uhrzeit
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    //Kommende Läufe
-    const upcomningRaces = races
+    // Kommende Läufe
+    const upcomingRaces = races
       .filter((race) => new Date(race.date + "T00:00:00") >= today)
       .sort((a, b) => a.date.localeCompare(b.date));
 
-    //Vergangene Läufe
+    // Vergangene Läufe
     const pastRaces = races
       .filter((race) => new Date(race.date + "T00:00:00") < today)
       .sort((a, b) => b.date.localeCompare(a.date));
 
-    //Läufe anzeigen
+    // Läufe anzeigen
     displayUpcomingRace(upcomingRaces[0]);
     displayPastRaces(pastRaces);
   } catch (error) {
@@ -37,86 +37,87 @@ async function loadRaces() {
   }
 }
 
-
-//Datum formatieren
+// Datum formatieren
 function formatRaceDate(date) {
-    return new Date(date + "T00:00:00").toLocaleDateString("de-CH", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric"
-    });
+  return new Date(date + "T00:00:00").toLocaleDateString("de-CH", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
 }
 
-//Distanz formatieren
+// Distanz formatieren
 function formatRaceDistance(distance) {
-    return distance.toLocaleDateString("de-CH") + " km";
+  return distance.toLocaleString("de-CH") + " km";
 }
 
-//Durchschnittliche Pace berechnen
+// Durchschnittliche Pace berechnen
 function calculateRacePace(finishTime, distance) {
-    if (!finishTime || distance <= 0) {
-        return "-":
-    }
+  if (!finishTime || distance <= 0) {
+    return "–";
+  }
 
-    const [hours, minutes, seconds] = finishTime
-        .split(":")
-        .map(Number);
+  const [hours, minutes, seconds] = finishTime.split(":").map(Number);
 
-    const totalSeconds = hours * 3600 + minutes * 60 + seconds;
+  const totalSeconds = hours * 3600 + minutes * 60 + seconds;
 
-    const pace = Math.round(totalSeconds/distance);
+  const pace = Math.round(totalSeconds / distance);
 
-    const paceMinutes = Math.floor(pace / 60);
-    const paceSeconds = pace % 60;
+  const paceMinutes = Math.floor(pace / 60);
+  const paceSeconds = pace % 60;
 
-    return ^${paceMinutes}:${String(paceSeconds).padStart(2, "0")} min/MediaKeyMessageEvent;
+  return `${paceMinutes}:${String(paceSeconds).padStart(2, "0")} min/km`;
 }
 
-//nächstes Race anzeigen
-function diyplayUpcomingRace(race) {
-    const container = document.getElementById("upcoming-races-list");
+// Nächstes Race anzeigen
+function displayUpcomingRace(race) {
+  const container = document.getElementById("upcoming-races-list");
 
-    if(!race) {
-        container.textContent = "Aktuell ist kein Race geplant.";
-        return;
-    }
+  if (!race) {
+    container.textContent = "Aktuell ist kein Race geplant.";
+    return;
+  }
 
-    constainer.innerHTML = `
+  container.innerHTML = `
     <article class="race-card">
-    <h3${race.name}</h3>
+      <h3>${race.name}</h3>
 
-    <p class="race-date">${formatRaceDate(race.date)}</p>
-    <p class="race-location">$race.location}</p>
+      <p class="race-date">${formatRaceDate(race.date)}</p>
+      <p class="race-location">${race.location}</p>
 
-    <div class ="race-details">
+      <div class="race-details">
         <div>
-            <p class="race-detail-label">Distanz</p>
-            <p class="race-detail-value">
-                $(formatRaceDistance)(race.distance)}
-            </p>
-        </div>
-        
-        <div>
-            <p class="race-detail-label">Zielzeit</p>
-            <p class="race-detail-value">
-                ${race.targetTime || "Offem"}
-            </p>
+          <p class="race-detail-label">Distanz</p>
+          <p class="race-detail-value">
+            ${formatRaceDistance(race.distance)}
+          </p>
         </div>
 
         <div>
-            <p class="race-detail-label"<Status></p)
-            <p class="race-detail-value"Geplant
+          <p class="race-detail-label">Zielzeit</p>
+          <p class="race-detail-value">
+            ${race.targetTime || "Offen"}
+          </p>
         </div>
-    </div>
-    
-    ${race.url $
-        <a href=${race.url}" target="_blank" rel= "noopener noreferrer">
-            Weitere Informationen zum Wettkampf →
+
+        <div>
+          <p class="race-detail-label">Status</p>
+          <p class="race-detail-value">Geplant</p>
+        </div>
+      </div>
+
+      ${
+        race.url
+          ? `
+        <a href="${race.url}" target="_blank" rel="noopener noreferrer">
+          Weitere Informationen zum Wettkampf →
         </a>
-        `:""}
-        </article>
-    `;
-    }
+      `
+          : ""
+      }
+    </article>
+  `;
+}
 
 // Vergangene Wettkämpfe anzeigen
 function displayPastRaces(races) {
@@ -129,7 +130,7 @@ function displayPastRaces(races) {
     return;
   }
 
-  races.forEach(race => {
+  races.forEach((race) => {
     const card = document.createElement("article");
     card.className = "race-card";
 
