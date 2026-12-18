@@ -93,19 +93,6 @@ function displayUpcomingRace(race) {
           </p>
         </div>
 
-        <div>
-          <p class="race-detail-label">Zielzeit</p>
-          <p class="race-detail-value">
-            ${race.targetTime || "Offen"}
-          </p>
-        </div>
-
-        <div>
-          <p class="race-detail-label">Status</p>
-          <p class="race-detail-value">Geplant</p>
-        </div>
-      </div>
-
       ${
         race.url
           ? `
