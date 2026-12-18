@@ -92,14 +92,15 @@ function displayUpcomingRace(race) {
             ${formatRaceDistance(race.distance)}
           </p>
         </div>
+      </div>
 
       ${
         race.url
           ? `
-        <a href="${race.url}" target="_blank" rel="noopener noreferrer">
-          Weitere Informationen zum Wettkampf →
-        </a>
-      `
+            <a href="${race.url}" target="_blank" rel="noopener noreferrer">
+              Weitere Informationen zum Wettkampf →
+            </a>
+          `
           : ""
       }
     </article>
